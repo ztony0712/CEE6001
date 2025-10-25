@@ -1,0 +1,7 @@
+name: primal_simplex
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - pip
+  - python=3.12.9

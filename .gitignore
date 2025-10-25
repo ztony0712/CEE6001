@@ -1,0 +1,3 @@
+netlib_lp_data/
+**/__pycache__/
+*.pyc

@@ -1,0 +1,21 @@
+{
+  "data": {
+    "data_dir": "netlib_lp_data",
+    "summary_table": "lp_summary_table.csv",
+    "problems": [
+      "AFIRO",
+      "KB2",
+      "ADLITTLE",
+      "AGG",
+      "CAPRI",
+      "ISRAEL",
+      "FINNIS",
+      "AGG3",
+      "AGG2"
+    ]
+  },
+  "solvers": {
+    "primal_revised_simplex": true,
+    "gurobi_simplex": true
+  }
+}
