@@ -43,22 +43,13 @@ class BenchmarkConfig:
     solvers: SolverSelection
 
     @classmethod
-    def from_dict(cls, data: Dict[str, object], *, base_path: Path) -> "BenchmarkConfig":
+    def from_dict(cls, data: Dict[str, object]) -> "BenchmarkConfig":
         dataset_data = data.get("data") or {}
         solvers_data = data.get("solvers") or {}
 
         data_dir = Path(dataset_data.get("data_dir", "netlib_lp_data"))
         summary_table = Path(dataset_data.get("summary_table", "lp_summary_table.csv"))
-        # if not data_dir.is_absolute():
-        #     data_dir = (base_path / data_dir).resolve()
-        # if not summary_table.is_absolute():
-        #     summary_table = (base_path / summary_table).resolve()
-
         problems = dataset_data.get("problems", [])
-        # if isinstance(problems, str):
-        #     problems = [problems]
-        # if not isinstance(problems, list):
-        #     raise ValueError("Config field 'problems' must be a list of names.")
 
         dataset = DatasetConfig(
             data_dir=data_dir,
@@ -83,5 +74,4 @@ class BenchmarkConfig:
     def from_file(cls, path: Path) -> "BenchmarkConfig":
         with path.open("r", encoding="utf-8") as stream:
             data = json.load(stream)
-        return cls.from_dict(data, base_path=path.parent)
-
+        return cls.from_dict(data)

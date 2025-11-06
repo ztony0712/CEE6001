@@ -18,6 +18,8 @@ This repo compares a pure-Python primal simplex implementation against optional 
 - Structured runtime output plus optional JSON export for downstream analysis.
 
 ## Getting Started
+0. **Download Dataset**
+https://drive.google.com/drive/folders/1QISPKz83QvoWoRlMaO1c8ibjMEAs_dxZ?usp=sharing
 
 1. **Install dependencies**
    ```bash

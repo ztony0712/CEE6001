@@ -139,12 +139,13 @@ class PrimalRevisedSimplex(SolverAdapter):
             "phase1_iterations": phase1_iterations,
             "phase2_iterations": phase2_iterations,
             "objective_constant": float(problem.objective_constant),
+            "standard_form_objective": objective_value,
             "original_solution": original_solution,
         }
 
         return SolverResult(
             status=status,
-            objective_value=objective_value + float(problem.objective_constant),
+            objective_value=objective_value,
             solution=solution,
             runtime=0.0,
             iterations=total_iterations,
@@ -294,6 +295,45 @@ class PrimalRevisedSimplex(SolverAdapter):
         """
         m, n = A.shape
         iterations = 0
+        basis = list(basis)
+        basis_matrix = A[:, basis].copy()
+        A_transpose = A.T
+
+        try:
+            lu_factorization = lu_factor(basis_matrix, check_finite=False)
+        except np.linalg.LinAlgError:
+            return None, None, iterations, "failed"
+
+        eta_records: List[Tuple[np.ndarray, int, float]] = []
+        refactor_interval = max(8, min(50, m))
+
+        def solve_with_basis(vector: np.ndarray, *, transpose: bool = False) -> np.ndarray:
+            if transpose:
+                transformed = np.array(vector, copy=True)
+                for correction, pivot_idx, pivot_value in reversed(eta_records):
+                    transformed = self._apply_eta_inverse_transpose(
+                        transformed, correction, pivot_idx, pivot_value
+                    )
+                solved = lu_solve(
+                    lu_factorization,
+                    transformed,
+                    trans=1,
+                    check_finite=False,
+                )
+                return np.array(solved, copy=True)
+
+            solved = lu_solve(
+                lu_factorization,
+                vector,
+                trans=0,
+                check_finite=False,
+            )
+            result = np.array(solved, copy=True)
+            for correction, pivot_idx, pivot_value in eta_records:
+                result = self._apply_eta_inverse(
+                    result, correction, pivot_idx, pivot_value
+                )
+            return result
 
         while iterations < self.max_iterations:
             iterations += 1
@@ -302,14 +342,8 @@ class PrimalRevisedSimplex(SolverAdapter):
                     f"[{self.name}] {problem_name} {phase_label} iterations: {iterations}",
                     flush=True,
                 )
-            B = A[:, basis]
             try:
-                lu_factorization = lu_factor(B)
-            except np.linalg.LinAlgError:
-                return None, None, iterations, "failed"
-
-            try:
-                x_B = lu_solve(lu_factorization, b)
+                x_B = solve_with_basis(b)
             except np.linalg.LinAlgError:
                 return None, basis, iterations, "failed"
 
@@ -320,11 +354,11 @@ class PrimalRevisedSimplex(SolverAdapter):
             x[basis] = x_B
 
             try:
-                y = lu_solve(lu_factorization, c[basis], trans=1)
+                y = solve_with_basis(c[basis], transpose=True)
             except np.linalg.LinAlgError:
                 return None, basis, iterations, "failed"
 
-            reduced_costs = c - A.T @ y
+            reduced_costs = c - A_transpose @ y
             reduced_costs[basis] = 0.0
 
             if maximize:
@@ -333,7 +367,7 @@ class PrimalRevisedSimplex(SolverAdapter):
                 entering_candidates = np.where(reduced_costs < -self.tol)[0]
 
             if entering_candidates.size == 0:
-                return x[: original_columns or n], basis, iterations, "optimal"
+                return x.copy(), basis, iterations, "optimal"
 
             if maximize:
                 entering = int(
@@ -360,8 +394,10 @@ class PrimalRevisedSimplex(SolverAdapter):
                     else:
                         entering = int(viable[np.argmin(reduced_costs[viable])])
 
+            entering_column = A[:, entering]
+
             try:
-                direction = lu_solve(lu_factorization, A[:, entering])
+                direction = solve_with_basis(entering_column)
             except np.linalg.LinAlgError:
                 return None, basis, iterations, "failed"
             if np.all(direction <= self.tol):
@@ -376,9 +412,55 @@ class PrimalRevisedSimplex(SolverAdapter):
                 return None, basis, iterations, "unbounded"
 
             _, leaving_pos = min(ratios, key=lambda item: (item[0], item[1]))
+            pivot_value = direction[leaving_pos]
+            if abs(pivot_value) <= self.tol:
+                return None, basis, iterations, "failed"
+            correction = direction.copy()
+            correction[leaving_pos] -= 1.0
+            eta_records.append((correction, leaving_pos, pivot_value))
+            basis_matrix[:, leaving_pos] = entering_column
             basis[leaving_pos] = entering
 
+            if len(eta_records) >= refactor_interval:
+                basis_matrix = A[:, basis].copy()
+                try:
+                    lu_factorization = lu_factor(basis_matrix, check_finite=False)
+                except np.linalg.LinAlgError:
+                    return None, basis, iterations, "failed"
+                eta_records.clear()
+
         return None, basis, iterations, "iteration_limit"
+
+    @staticmethod
+    def _apply_eta_inverse(
+        values: np.ndarray,
+        correction: np.ndarray,
+        pivot_index: int,
+        pivot_value: float,
+    ) -> np.ndarray:
+        """Apply E^{-1} corresponding to a product-form update."""
+        if pivot_value == 0.0:
+            raise ZeroDivisionError("Pivot value is zero during eta update.")
+        theta = values[pivot_index] / pivot_value
+        if theta != 0.0:
+            values -= correction * theta
+        values[pivot_index] = theta
+        return values
+
+    @staticmethod
+    def _apply_eta_inverse_transpose(
+        values: np.ndarray,
+        correction: np.ndarray,
+        pivot_index: int,
+        pivot_value: float,
+    ) -> np.ndarray:
+        """Apply (E^{-1})^T used for dual updates in product form."""
+        if pivot_value == 0.0:
+            raise ZeroDivisionError("Pivot value is zero during eta update.")
+        adjustment = float(correction @ values) / pivot_value
+        if adjustment != 0.0:
+            values[pivot_index] -= adjustment
+        return values
 
 
 def build_solver() -> PrimalRevisedSimplex:

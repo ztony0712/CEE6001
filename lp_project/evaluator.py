@@ -1,7 +1,7 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Sequence
 
 from tqdm.auto import tqdm
 
@@ -80,12 +80,11 @@ def _solver_builder_map(names: Iterable[str]) -> Dict[str, Callable[[], SolverBa
 
 
 def _benchmark_single_problem(
-    index: int,
     name: str,
     path: Path,
     optimum_values: Dict[str, float],
     solver_builders: Dict[str, Callable[[], SolverBackend]],
-) -> Tuple[int, ProblemBenchmark]:
+) -> ProblemBenchmark:
     record = ProblemBenchmark(
         name=name,
         path=path,
@@ -95,12 +94,12 @@ def _benchmark_single_problem(
         standard_form = load_standard_form(path)
     except Exception as exc:
         record.load_error = str(exc)
-        return index, record
+        return record
 
     for solver_name, builder in solver_builders.items():
         solver = builder()
         solver.max_iterations = 5_000
-            
+
         try:
             result = solver.solve(standard_form.copy())
         except Exception as exc:  # pragma: no cover - solver dependent
@@ -148,7 +147,6 @@ def run_benchmark(config: BenchmarkConfig) -> List[ProblemBenchmark]:
     with tqdm(total=task_count, desc="Benchmarking problems", unit="problem") as progress:
         for index, (name, path) in enumerate(selected_items):
             record = _benchmark_single_problem(
-                index,
                 name,
                 path,
                 optimum_values,
