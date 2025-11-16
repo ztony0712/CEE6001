@@ -55,6 +55,7 @@ def save_json(results, destination: Path) -> None:
                     "iterations": run.iterations,
                     "runtime": run.runtime,
                     "message": run.message,
+                    "objective_history": run.objective_history,
                 }
                 for run in record.solver_runs
             ],
@@ -63,13 +64,59 @@ def save_json(results, destination: Path) -> None:
     destination.write_text(json.dumps(serializable, indent=2), encoding="utf-8")
 
 
-def run(config_path: Path, json_output: Optional[Path]) -> int:
+def _sanitize_plot_name(problem: str, solver: str) -> str:
+    base = f"{problem}_{solver}".replace(" ", "_")
+    safe_chars = []
+    for ch in base:
+        safe_chars.append(ch if ch.isalnum() or ch in "._-" else "_")
+    return "".join(safe_chars) + ".png"
+
+
+def save_objective_plots(results, destination: Path) -> None:
+    try:
+        from matplotlib import pyplot as plt
+    except ImportError as exc:  # pragma: no cover - optional dependency
+        raise RuntimeError(
+            "matplotlib is required for --objective-plot-dir but is not installed."
+        ) from exc
+
+    destination.mkdir(parents=True, exist_ok=True)
+    plot_count = 0
+    for record in results:
+        for run in record.solver_runs:
+            history = run.objective_history
+            if not history:
+                continue
+            plot_count += 1
+            iterations = list(range(1, len(history) + 1))
+            fig, ax = plt.subplots()
+            ax.plot(iterations, history, marker="o", linewidth=1.3)
+            ax.set_xlabel("Iteration")
+            ax.set_ylabel("Objective value")
+            ax.set_title(f"{record.name} – {run.solver}")
+            ax.grid(True, linestyle="--", alpha=0.4)
+            filename = _sanitize_plot_name(record.name, run.solver)
+            fig.savefig(destination / filename, dpi=150, bbox_inches="tight")
+            plt.close(fig)
+    if plot_count:
+        print(f"Saved {plot_count} objective plot(s) to {destination}")
+    else:
+        print("No objective histories available; no plots were generated.")
+
+
+def run(
+    config_path: Path,
+    json_output: Optional[Path],
+    objective_plot_dir: Optional[Path],
+) -> int:
     config = BenchmarkConfig.from_file(config_path)
     results = run_benchmark(config)
     print_summary(results)
     if json_output:
         save_json(results, json_output)
         print(f"Wrote JSON results to {json_output}")
+    if objective_plot_dir:
+        save_objective_plots(results, objective_plot_dir)
     return 0
 
 
@@ -86,6 +133,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         "--json-output",
         help="Optional path to write detailed results as JSON.",
     )
+    parser.add_argument(
+        "--objective-plot-dir",
+        help="Optional directory to save objective-vs-iteration plots (PNG).",
+    )
     args = parser.parse_args(argv)
 
     config_path = Path(args.config)
@@ -94,8 +145,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 1
 
     json_output = Path(args.json_output) if args.json_output else None
+    plot_dir = Path(args.objective_plot_dir) if args.objective_plot_dir else None
     try:
-        return run(config_path, json_output)
+        return run(config_path, json_output, plot_dir)
     except Exception as exc:
         print(f"Benchmark failed: {exc}")
         return 1

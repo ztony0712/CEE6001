@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Optional, Protocol, Sequence
+from typing import Dict, List, Optional, Protocol, Sequence
 
 import numpy as np
 
@@ -63,6 +63,7 @@ class SolverResult:
     iterations: Optional[int] = None
     message: Optional[str] = None
     extras: Dict[str, object] = field(default_factory=dict)
+    objective_history: Optional[List[float]] = None
 
 
 class SolverBackend(Protocol):

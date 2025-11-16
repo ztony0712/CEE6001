@@ -4,14 +4,17 @@
     "summary_table": "lp_summary_table.csv",
     "problems": [
       "AFIRO",
-      "KB2",
       "ADLITTLE",
+      "KB2",
+      "LOTFI",
       "AGG",
-      "CAPRI",
+      "AGG2",
       "ISRAEL",
+      "BEACONFD",
       "FINNIS",
-      "AGG3",
-      "AGG2"
+      "FIT1P",
+      "BNL2",
+      "CZPROB"
     ]
   },
   "solvers": {

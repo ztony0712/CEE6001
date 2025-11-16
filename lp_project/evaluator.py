@@ -16,7 +16,7 @@ from .solvers.primal_revised_simplex import PrimalRevisedSimplex
 
 
 SOLVER_BUILDERS = {
-    "primal_revised_simplex": lambda: PrimalRevisedSimplex(),
+    "primal_revised_simplex": lambda: PrimalRevisedSimplex(trace=True),
     "gurobi_simplex": build_gurobi,
 }
 
@@ -30,6 +30,7 @@ class SolverRun:
     iterations: Optional[int]
     runtime: float
     message: Optional[str] = None
+    objective_history: Optional[List[float]] = None
 
 
 @dataclass(slots=True)
@@ -98,7 +99,6 @@ def _benchmark_single_problem(
 
     for solver_name, builder in solver_builders.items():
         solver = builder()
-        solver.max_iterations = 5_000
 
         try:
             result = solver.solve(standard_form.copy())
@@ -128,6 +128,7 @@ def _benchmark_single_problem(
             iterations=result.iterations,
             runtime=result.runtime,
             message=result.message,
+            objective_history=result.objective_history,
         )
         record.add_run(run)
 

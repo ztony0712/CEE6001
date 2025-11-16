@@ -1,0 +1,314 @@
+[
+  {
+    "name": "AFIRO",
+    "path": "netlib_lp_data/afiro.mps",
+    "optimal_value": -464.75314286,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": -464.7531428571429,
+        "objective_gap": 2.8571207622007933e-09,
+        "iterations": 29,
+        "runtime": 0.0023925430004965165,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": -464.75314285714285,
+        "objective_gap": 2.857177605619654e-09,
+        "iterations": 5.0,
+        "runtime": 0.3944473150004342,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "ADLITTLE",
+    "path": "netlib_lp_data/adlittle.mps",
+    "optimal_value": 225494.96316,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": 225494.96316238033,
+        "objective_gap": 2.3803149815648794e-06,
+        "iterations": 167,
+        "runtime": 0.02076710799974535,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": 225494.96316238024,
+        "objective_gap": 2.3802276700735092e-06,
+        "iterations": 82.0,
+        "runtime": 0.011074441999880946,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "KB2",
+    "path": "netlib_lp_data/kb2.mps",
+    "optimal_value": -1749.9001299,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": -1749.900129906206,
+        "objective_gap": 6.206164471223019e-09,
+        "iterations": 116,
+        "runtime": 0.0107584429997587,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": -1749.9001299062058,
+        "objective_gap": 6.205937097547576e-09,
+        "iterations": 41.0,
+        "runtime": 0.011034084000129951,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "LOTFI",
+    "path": "netlib_lp_data/lotfi.mps",
+    "optimal_value": -25.264706062,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": -25.264706061880013,
+        "objective_gap": 1.1998579907412932e-10,
+        "iterations": 287,
+        "runtime": 0.04336658099964552,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": -25.264706061880005,
+        "objective_gap": 1.1999290450148692e-10,
+        "iterations": 169.0,
+        "runtime": 0.01110251799946127,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "AGG",
+    "path": "netlib_lp_data/agg.mps",
+    "optimal_value": -35991767.287,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": -35991767.286576405,
+        "objective_gap": 0.0004235953092575073,
+        "iterations": 588,
+        "runtime": 1.5123343779996503,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": -35991767.28657651,
+        "objective_gap": 0.0004234910011291504,
+        "iterations": 95.0,
+        "runtime": 0.05444506999992882,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "AGG2",
+    "path": "netlib_lp_data/agg2.mps",
+    "optimal_value": -20239252.356,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": -20239252.355977103,
+        "objective_gap": 2.2895634174346924e-05,
+        "iterations": 586,
+        "runtime": 1.629441768000106,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": -20239252.35597711,
+        "objective_gap": 2.288818359375e-05,
+        "iterations": 161.0,
+        "runtime": 0.059734600000410865,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "ISRAEL",
+    "path": "netlib_lp_data/israel.mps",
+    "optimal_value": -896644.82186,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": -896644.8218630442,
+        "objective_gap": 3.0441442504525185e-06,
+        "iterations": 896,
+        "runtime": 0.14683879600033833,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": -896644.8218630459,
+        "objective_gap": 3.0458904802799225e-06,
+        "iterations": 175.0,
+        "runtime": 0.011109627999758231,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "BEACONFD",
+    "path": "netlib_lp_data/beaconfd.mps",
+    "optimal_value": 33592.485807,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": 33592.48580720001,
+        "objective_gap": 2.0001607481390238e-07,
+        "iterations": 225,
+        "runtime": 0.17928311200012104,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": 33592.48580719999,
+        "objective_gap": 1.9999424694105983e-07,
+        "iterations": 12.0,
+        "runtime": 0.011052439999730268,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "FINNIS",
+    "path": "netlib_lp_data/finnis.mps",
+    "optimal_value": 172790.96547,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": 172791.0655956116,
+        "objective_gap": 0.10012561161420308,
+        "iterations": 1796,
+        "runtime": 7.916171126000336,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": 172791.06559561158,
+        "objective_gap": 0.10012561158509925,
+        "iterations": 229.0,
+        "runtime": 0.07296544500059099,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "FIT1P",
+    "path": "netlib_lp_data/fit1p.mps",
+    "optimal_value": 9146.3780924,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": 9146.378092420926,
+        "objective_gap": 2.0925654098391533e-08,
+        "iterations": 4787,
+        "runtime": 22.723726417999387,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": 9146.378092420935,
+        "objective_gap": 2.0934749045409262e-08,
+        "iterations": 381.0,
+        "runtime": 0.1502732199996899,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "BNL2",
+    "path": "netlib_lp_data/bnl2.mps",
+    "optimal_value": 1811.2365404,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": 1811.236540358544,
+        "objective_gap": 4.1455905375187285e-08,
+        "iterations": 15795,
+        "runtime": 255.51870570700066,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": 1811.2365403585477,
+        "objective_gap": 4.1452267396380194e-08,
+        "iterations": 2736.0,
+        "runtime": 0.8821503959998154,
+        "message": null
+      }
+    ]
+  },
+  {
+    "name": "CZPROB",
+    "path": "netlib_lp_data/czprob.mps",
+    "optimal_value": 2185196.6989,
+    "load_error": null,
+    "runs": [
+      {
+        "solver": "primal_revised_simplex",
+        "status": "optimal",
+        "objective_value": 2185196.6988565777,
+        "objective_gap": 4.342244938015938e-05,
+        "iterations": 2465,
+        "runtime": 14.170884647999628,
+        "message": null
+      },
+      {
+        "solver": "gurobi_simplex",
+        "status": "optimal",
+        "objective_value": 2185196.6988565763,
+        "objective_gap": 4.34238463640213e-05,
+        "iterations": 1874.0,
+        "runtime": 0.17839110099976097,
+        "message": null
+      }
+    ]
+  }
+]
