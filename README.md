@@ -2,6 +2,9 @@
 
 This repository benchmarks the custom primal revised simplex solver against reference solvers on a subset of the Netlib LP collection. Follow the steps below to reproduce the tests and inspect their results.
 
+## 0. Set up Gurobi
+To run the last three large cases, you need to put Gurobi license file in same directory of this project. This is because Gurobi free version can't be used to solve large LP problem.
+
 ## 1. Set up the Python environment
 - Install the conda environment: `conda env create -f environment.yml`
 - Activate it: `conda activate primal_simplex`
